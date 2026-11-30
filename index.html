@@ -131,7 +131,7 @@
 <body>
 
   <button class="cam-top-btn" onclick="pickLocalVideo()" title="اختيار فيديو">
-    <img src="10741.png" alt="كاميرا" />
+    <img src="./input_file_22.png" alt="كاميرا" />
   </button>
 
   <div class="top-bar">
@@ -159,26 +159,26 @@
 
   <div class="bottom-nav">
     <button class="nav-btn active" onclick="setActiveNav(this, 'all')">
-      <img class="nav-icon" src="8124.png" alt="الرئيسية" />
+      <img class="nav-icon" src="./input_file_10.png" alt="الرئيسية" />
       <span>الرئيسية</span>
     </button>
 
     <button class="nav-btn" onclick="openComments(currentVideoIndex)">
-      <img class="nav-icon" src="8103.png" alt="التعليقات" />
+      <img class="nav-icon" src="./input_file_11.png" alt="التعليقات" />
       <span>التعليقات</span>
     </button>
 
     <button class="nav-btn" onclick="pickLocalVideo()">
-      <img class="upload-icon" src="10733.png" alt="إضافة" />
+      <img class="upload-icon" src="./input_file_21.png" alt="إضافة" />
     </button>
 
     <button class="nav-btn" onclick="setActiveNav(this, 'saved')">
-      <img class="nav-icon" src="10689.png" alt="المحفوظات" />
+      <img class="nav-icon" src="./input_file_16.png" alt="المحفوظات" />
       <span>المحفوظات</span>
     </button>
 
     <button class="nav-btn" onclick="setActiveNav(this, 'reposted')">
-      <img class="nav-icon" src="10634.png" alt="منشوراتي" />
+      <img class="nav-icon" src="./input_file_20.png" alt="منشوراتي" />
       <span>منشوراتي</span>
     </button>
   </div>
@@ -205,13 +205,13 @@
       db = getDatabase(app);
     } catch (e) {}
 
-    const STORAGE_KEY = "tik_top_videos_cache_v1";
+    const STORAGE_KEY = "tik_top_videos_cache_v2";
 
     const defaultVideos = [
       {
         id: "video_1",
         user: "@ario",
-        avatarImg: "10634.png",
+        avatarImg: "./input_file_20.png",
         caption: "تجربة مشغل الفيديو واللايكات على Tik Top 🔥",
         music: "الصوت الأصلي — ARIO",
         url: "https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-light-1282-large.mp4",
@@ -227,7 +227,7 @@
       {
         id: "video_2",
         user: "@kemet_studios",
-        avatarImg: "10634.png",
+        avatarImg: "./input_file_20.png",
         caption: "لقطات من التطوير والتجارب الجديدة 🚀",
         music: "موسيقى — KEMET Studios",
         url: "https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4",
@@ -270,6 +270,7 @@
           const raw = snap.val();
           videos = Object.values(raw).map(v => ({
             ...v,
+            avatarImg: "./input_file_20.png",
             comments: Array.isArray(v.comments) ? v.comments : Object.values(v.comments || {})
           }));
           saveLocalCache();
@@ -317,11 +318,11 @@
         const card = document.createElement("div");
         card.className = "video-card";
 
-        const heartImg = v.liked ? "11360.png" : "11122.png";
-        const saveImg = v.saved ? "10689.png" : "11700.png";
-        const repostImg = v.reposted ? "12017.png" : "11870.png";
-        const followImg = v.followed ? "7742.png" : "7875.png";
-        const avatarSrc = v.avatarImg || "10634.png";
+        const heartImg = v.liked ? "./input_file_14.png" : "./input_file_13.png";
+        const saveImg = v.saved ? "./input_file_16.png" : "./input_file_15.png";
+        const repostImg = v.reposted ? "./input_file_17.png" : "./input_file_18.png";
+        const followImg = v.followed ? "./input_file_4.png" : "./input_file_5.png";
+        const avatarSrc = "./input_file_20.png";
 
         card.innerHTML = `
           <video src="${v.url}" loop playsinline></video>
@@ -331,7 +332,7 @@
             <div class="username">${v.user}</div>
             <div class="caption">${v.caption}</div>
             <div class="music-row">
-              <img class="music-disc" src="10611.png" alt="موسيقى" />
+              <img class="music-disc" src="./input_file_19.png" alt="موسيقى" />
               <span>${v.music}</span>
             </div>
           </div>
@@ -348,7 +349,7 @@
             </button>
 
             <button class="action-btn" onclick="openComments(${realIdx})">
-              <img src="8103.png" alt="تعليقات" />
+              <img src="./input_file_11.png" alt="تعليقات" />
               <span>${(v.comments || []).length}</span>
             </button>
 
@@ -492,7 +493,7 @@
       const newVid = {
         id: "video_" + Date.now(),
         user: "@2026AAS0",
-        avatarImg: "10634.png",
+        avatarImg: "./input_file_20.png",
         caption: caption.trim(),
         music: "ملف محلي",
         url: blobUrl,
