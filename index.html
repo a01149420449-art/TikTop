@@ -10,16 +10,20 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #000; color: #fff; overflow: hidden; height: 100vh; width: 100vw; }
 
-    /* الشريط العلوي */
     .top-bar {
       position: fixed; top: 14px; left: 0; right: 0; z-index: 25;
-      display: flex; justify-content: center; gap: 22px;
+      display: flex; justify-content: center; align-items: center; gap: 22px;
       font-size: 16px; font-weight: 800; text-shadow: 0 2px 6px rgba(0,0,0,0.8);
     }
     .top-bar span { opacity: 0.65; cursor: pointer; padding-bottom: 4px; }
     .top-bar span.active { opacity: 1; border-bottom: 3px solid #fe2c55; }
 
-    /* حاوية الفيديوهات */
+    .cam-top-btn {
+      position: fixed; top: 12px; left: 14px; z-index: 26;
+      background: none; border: none; cursor: pointer;
+    }
+    .cam-top-btn img { width: 28px; height: 28px; object-fit: contain; }
+
     .feed {
       height: calc(100vh - 60px);
       overflow-y: scroll;
@@ -37,7 +41,6 @@
       display: flex; align-items: center; justify-content: center;
       overflow: hidden;
     }
-
     video { width: 100%; height: 100%; object-fit: cover; }
 
     .overlay-gradient {
@@ -45,43 +48,34 @@
       background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 45%, rgba(0,0,0,0.35) 100%);
     }
 
-    /* مؤشر التشغيل/الإيقاف عند الضغط */
     .play-indicator {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      background: rgba(0,0,0,0.6); color: #fff; padding: 10px 18px;
+      background: rgba(0,0,0,0.65); color: #fff; padding: 10px 18px;
       border-radius: 999px; font-size: 14px; font-weight: 800;
       opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 15;
     }
     .play-indicator.show { opacity: 1; }
 
-    /* شريط تقدم الفيديو */
     .progress-wrap {
       position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
       background: rgba(255,255,255,0.2); z-index: 20;
     }
     .progress-bar { height: 100%; width: 0%; background: #fe2c55; transition: width 0.1s linear; }
 
-    /* معلومات الفيديو */
-    .video-info {
-      position: absolute; bottom: 18px; right: 14px; left: 78px; z-index: 15;
-    }
+    .video-info { position: absolute; bottom: 18px; right: 14px; left: 78px; z-index: 15; }
     .username { font-weight: 900; font-size: 16px; margin-bottom: 4px; }
     .caption { font-size: 14px; line-height: 1.4; color: #f5f5f5; margin-bottom: 6px; }
-    .music { font-size: 12px; color: #d6d6d6; font-weight: 700; }
+    .music-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #dcdcdc; font-weight: 700; }
+    .music-disc { width: 24px; height: 24px; border-radius: 50%; object-fit: contain; animation: spinDisc 4s linear infinite; }
+    @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    /* أزرار التفاعل الجانبية */
     .actions {
       position: absolute; bottom: 18px; left: 12px; z-index: 15;
-      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 15px;
     }
 
     .avatar-box { position: relative; width: 48px; height: 48px; margin-bottom: 6px; }
-    .avatar-circle {
-      width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff;
-      background: linear-gradient(135deg, #fe2c55, #25f4ee);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 18px; color: #000;
-    }
+    .avatar-img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; }
     .follow-badge {
       position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
       width: 20px; height: 20px; cursor: pointer; object-fit: contain;
@@ -89,13 +83,12 @@
 
     .action-btn {
       background: none; border: none; color: #fff;
-      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
     }
     .action-btn img { width: 32px; height: 32px; object-fit: contain; transition: transform 0.15s; }
     .action-btn:active img { transform: scale(1.22); }
     .action-btn span { font-size: 12px; font-weight: 800; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
 
-    /* نافذة التعليقات */
     .comments-sheet {
       position: fixed; bottom: -100%; left: 0; right: 0; height: 55vh; z-index: 40;
       background: #141414; border-radius: 18px 18px 0 0; padding: 14px;
@@ -121,7 +114,6 @@
       padding: 0 16px; border-radius: 999px; cursor: pointer;
     }
 
-    /* الشريط السفلي */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0; height: 60px; z-index: 30;
       background: #000; border-top: 1px solid #1d1d1d;
@@ -133,19 +125,25 @@
     }
     .nav-btn.active { color: #fff; }
     .nav-btn img.nav-icon { width: 24px; height: 24px; object-fit: contain; }
-    .nav-btn img.upload-icon { width: 42px; height: 30px; object-fit: contain; }
+    .nav-btn img.upload-icon { width: 44px; height: 30px; object-fit: contain; }
   </style>
 </head>
 <body>
 
+  <button class="cam-top-btn" onclick="pickLocalVideo()" title="اختيار فيديو">
+    <img src="10741.png" alt="كاميرا" />
+  </button>
+
   <div class="top-bar">
-    <span onclick="switchTab(this)">أتابعه</span>
-    <span class="active" onclick="switchTab(this)">لك</span>
+    <span onclick="switchTab(this, 'following')">أتابعه</span>
+    <span class="active" onclick="switchTab(this, 'all')">لك</span>
   </div>
 
   <div class="play-indicator" id="playIndicator">إيقاف مؤقت</div>
 
   <div class="feed" id="feed"></div>
+
+  <input type="file" id="localFileInput" accept="video/*" style="display:none" onchange="handlePickedFile(event)" />
 
   <div class="comments-sheet" id="commentsSheet">
     <div class="sheet-head">
@@ -160,7 +158,7 @@
   </div>
 
   <div class="bottom-nav">
-    <button class="nav-btn active" onclick="setActiveNav(this)">
+    <button class="nav-btn active" onclick="setActiveNav(this, 'all')">
       <img class="nav-icon" src="8124.png" alt="الرئيسية" />
       <span>الرئيسية</span>
     </button>
@@ -170,18 +168,18 @@
       <span>التعليقات</span>
     </button>
 
-    <button class="nav-btn" onclick="addNewVideo()">
-      <img class="upload-icon" src="7698.png" alt="إضافة" />
+    <button class="nav-btn" onclick="pickLocalVideo()">
+      <img class="upload-icon" src="10733.png" alt="إضافة" />
     </button>
 
-    <button class="nav-btn" onclick="setActiveNav(this)">
-      <img class="nav-icon" src="7994.png" alt="مباشر" />
-      <span>مباشر</span>
+    <button class="nav-btn" onclick="setActiveNav(this, 'saved')">
+      <img class="nav-icon" src="10689.png" alt="المحفوظات" />
+      <span>المحفوظات</span>
     </button>
 
-    <button class="nav-btn" onclick="setActiveNav(this)">
-      <img class="nav-icon" src="8067.png" alt="حسابي" />
-      <span>حسابي</span>
+    <button class="nav-btn" onclick="setActiveNav(this, 'reposted')">
+      <img class="nav-icon" src="10634.png" alt="منشوراتي" />
+      <span>منشوراتي</span>
     </button>
   </div>
 
@@ -200,20 +198,27 @@
       measurementId: "G-RXD3RVFRY6"
     };
 
-    const app = initializeApp(firebaseConfig);
-    try { getAnalytics(app); } catch (e) {}
-    const db = getDatabase(app);
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      try { getAnalytics(app); } catch (e) {}
+      db = getDatabase(app);
+    } catch (e) {}
+
+    const STORAGE_KEY = "tik_top_videos_cache_v1";
 
     const defaultVideos = [
       {
         id: "video_1",
         user: "@ario",
-        avatar: "A",
+        avatarImg: "10634.png",
         caption: "تجربة مشغل الفيديو واللايكات على Tik Top 🔥",
         music: "الصوت الأصلي — ARIO",
         url: "https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-light-1282-large.mp4",
         likes: 240,
         liked: false,
+        saved: false,
+        savesCount: 42,
         reposts: 18,
         reposted: false,
         followed: false,
@@ -222,12 +227,14 @@
       {
         id: "video_2",
         user: "@kemet_studios",
-        avatar: "K",
+        avatarImg: "10634.png",
         caption: "لقطات من التطوير والتجارب الجديدة 🚀",
         music: "موسيقى — KEMET Studios",
         url: "https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4",
         likes: 155,
         liked: false,
+        saved: false,
+        savesCount: 19,
         reposts: 9,
         reposted: false,
         followed: false,
@@ -235,10 +242,28 @@
       }
     ];
 
-    let videos = [];
+    let videos = loadLocalCache() || defaultVideos.slice();
+    let currentFilter = "all";
     window.currentVideoIndex = 0;
 
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+      } catch (e) {}
+    }
+
     async function initFeed() {
+      renderVideos();
+      if (!db) return;
       try {
         const snap = await get(ref(db, "videos"));
         if (snap.exists()) {
@@ -247,30 +272,56 @@
             ...v,
             comments: Array.isArray(v.comments) ? v.comments : Object.values(v.comments || {})
           }));
+          saveLocalCache();
+          renderVideos();
         } else {
           const initial = {};
-          defaultVideos.forEach(v => initial[v.id] = v);
+          videos.forEach(v => initial[v.id] = v);
           await set(ref(db, "videos"), initial);
-          videos = defaultVideos;
         }
-      } catch (err) {
-        videos = defaultVideos;
-      }
-      renderVideos();
+      } catch (e) {}
+    }
+
+    async function syncVideo(v) {
+      saveLocalCache();
+      if (!db || String(v.url || "").startsWith("blob:")) return;
+      try {
+        await update(ref(db, `videos/${v.id}`), v);
+      } catch (e) {}
+    }
+
+    function getFilteredList() {
+      if (currentFilter === "following") return videos.filter(v => v.followed);
+      if (currentFilter === "saved") return videos.filter(v => v.saved);
+      if (currentFilter === "reposted") return videos.filter(v => v.reposted);
+      return videos;
     }
 
     function renderVideos() {
       const feed = document.getElementById("feed");
+      const list = getFilteredList();
       feed.innerHTML = "";
 
-      videos.forEach((v, idx) => {
+      if (!list.length) {
+        feed.innerHTML = `
+          <div class="video-card" style="flex-direction:column;gap:12px;padding:24px;text-align:center;">
+            <p style="font-size:15px;font-weight:800;">لا توجد فيديوهات في هذا القسم حالياً</p>
+            <button onclick="pickLocalVideo()" style="background:#fe2c55;color:#fff;border:none;padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;">إضافة فيديو</button>
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach((v) => {
+        const realIdx = videos.findIndex(item => item.id === v.id);
         const card = document.createElement("div");
         card.className = "video-card";
 
-        const heartImg = v.liked ? "8039.png" : "8039.png";
-        const heartFilter = v.liked ? "none" : "grayscale(100%) opacity(0.75)";
-        const repostImg = v.reposted ? "8127.png" : "8170.png";
+        const heartImg = v.liked ? "11360.png" : "11122.png";
+        const saveImg = v.saved ? "10689.png" : "11700.png";
+        const repostImg = v.reposted ? "12017.png" : "11870.png";
         const followImg = v.followed ? "7742.png" : "7875.png";
+        const avatarSrc = v.avatarImg || "10634.png";
 
         card.innerHTML = `
           <video src="${v.url}" loop playsinline></video>
@@ -279,33 +330,41 @@
           <div class="video-info">
             <div class="username">${v.user}</div>
             <div class="caption">${v.caption}</div>
-            <div class="music">♫ ${v.music}</div>
+            <div class="music-row">
+              <img class="music-disc" src="10611.png" alt="موسيقى" />
+              <span>${v.music}</span>
+            </div>
           </div>
 
           <div class="actions">
             <div class="avatar-box">
-              <div class="avatar-circle">${v.avatar || "T"}</div>
-              <img class="follow-badge" src="${followImg}" onclick="toggleFollow(${idx})" alt="متابعة" />
+              <img class="avatar-img" src="${avatarSrc}" alt="حساب" />
+              <img class="follow-badge" src="${followImg}" onclick="toggleFollow(${realIdx})" alt="متابعة" />
             </div>
 
-            <button class="action-btn" onclick="toggleLike(${idx})">
-              <img src="${heartImg}" style="filter:${heartFilter}" alt="لايك" />
+            <button class="action-btn" onclick="toggleLike(${realIdx})">
+              <img src="${heartImg}" alt="لايك" />
               <span>${v.likes || 0}</span>
             </button>
 
-            <button class="action-btn" onclick="openComments(${idx})">
+            <button class="action-btn" onclick="openComments(${realIdx})">
               <img src="8103.png" alt="تعليقات" />
               <span>${(v.comments || []).length}</span>
             </button>
 
-            <button class="action-btn" onclick="toggleRepost(${idx})">
+            <button class="action-btn" onclick="toggleSave(${realIdx})">
+              <img src="${saveImg}" alt="حفظ" />
+              <span>${v.savesCount || 0}</span>
+            </button>
+
+            <button class="action-btn" onclick="toggleRepost(${realIdx})">
               <img src="${repostImg}" alt="إعادة نشر" />
               <span>${v.reposts || 0}</span>
             </button>
           </div>
 
           <div class="progress-wrap">
-            <div class="progress-bar" id="prog_${idx}"></div>
+            <div class="progress-bar" id="prog_${realIdx}"></div>
           </div>
         `;
 
@@ -314,7 +373,7 @@
         vidEl.addEventListener("timeupdate", () => {
           if (vidEl.duration) {
             const pct = (vidEl.currentTime / vidEl.duration) * 100;
-            const bar = document.getElementById(`prog_${idx}`);
+            const bar = document.getElementById(`prog_${realIdx}`);
             if (bar) bar.style.width = pct + "%";
           }
         });
@@ -346,8 +405,8 @@
           const idx = Array.from(cards).indexOf(entry.target);
           if (entry.isIntersecting && entry.intersectionRatio >= 0.7) {
             window.currentVideoIndex = idx;
-            vid.play().catch(() => {});
-          } else {
+            if (vid) vid.play().catch(() => {});
+          } else if (vid) {
             vid.pause();
           }
         });
@@ -356,42 +415,50 @@
       cards.forEach(c => obs.observe(c));
     }
 
-    async function saveVideo(v) {
-      try {
-        await update(ref(db, `videos/${v.id}`), v);
-      } catch (e) {}
-    }
-
     window.toggleLike = async function(idx) {
       const v = videos[idx];
+      if (!v) return;
       v.liked = !v.liked;
       v.likes = (v.likes || 0) + (v.liked ? 1 : -1);
       renderVideos();
-      await saveVideo(v);
+      await syncVideo(v);
+    };
+
+    window.toggleSave = async function(idx) {
+      const v = videos[idx];
+      if (!v) return;
+      v.saved = !v.saved;
+      v.savesCount = (v.savesCount || 0) + (v.saved ? 1 : -1);
+      renderVideos();
+      await syncVideo(v);
     };
 
     window.toggleFollow = async function(idx) {
       const v = videos[idx];
+      if (!v) return;
       v.followed = !v.followed;
       renderVideos();
-      await saveVideo(v);
+      await syncVideo(v);
     };
 
     window.toggleRepost = async function(idx) {
       const v = videos[idx];
+      if (!v) return;
       v.reposted = !v.reposted;
       v.reposts = (v.reposts || 0) + (v.reposted ? 1 : -1);
       renderVideos();
-      await saveVideo(v);
+      await syncVideo(v);
     };
 
     window.openComments = function(idx) {
-      window.currentVideoIndex = idx;
-      const v = videos[idx] || videos[0];
-      if (!v) return;
-      v.comments = v.comments || [];
-      document.getElementById("commentsTitle").textContent = `التعليقات (${v.comments.length})`;
-      document.getElementById("commentsList").innerHTML = v.comments.map(c => `<div class="comment-item">${c}</div>`).join("");
+      const list = getFilteredList();
+      const target = list[idx] || videos[idx] || videos[0];
+      if (!target) return;
+      const realIdx = videos.findIndex(v => v.id === target.id);
+      window.currentVideoIndex = realIdx;
+      target.comments = target.comments || [];
+      document.getElementById("commentsTitle").textContent = `التعليقات (${target.comments.length})`;
+      document.getElementById("commentsList").innerHTML = target.comments.map(c => `<div class="comment-item">${c}</div>`).join("");
       document.getElementById("commentsSheet").classList.add("open");
     };
 
@@ -403,46 +470,62 @@
       const input = document.getElementById("commentInput");
       const text = input.value.trim();
       if (!text) return;
-      const v = videos[window.currentVideoIndex];
+      const v = videos[window.currentVideoIndex] || videos[0];
+      if (!v) return;
       v.comments = v.comments || [];
       v.comments.push(text);
       input.value = "";
       openComments(window.currentVideoIndex);
       renderVideos();
-      await saveVideo(v);
+      await syncVideo(v);
     };
 
-    window.addNewVideo = async function() {
-      const url = prompt("حط رابط فيديو مباشر (MP4):");
-      if (!url || !url.trim()) return;
-      const caption = prompt("اكتب وصف الفيديو:") || "فيديو جديد على Tik Top";
+    window.pickLocalVideo = function() {
+      document.getElementById("localFileInput").click();
+    };
+
+    window.handlePickedFile = async function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const caption = prompt("اكتب وصف الفيديو:") || file.name;
       const newVid = {
         id: "video_" + Date.now(),
         user: "@2026AAS0",
-        avatar: "A",
+        avatarImg: "10634.png",
         caption: caption.trim(),
-        music: "الصوت الأصلي",
-        url: url.trim(),
+        music: "ملف محلي",
+        url: blobUrl,
         likes: 1,
         liked: true,
+        saved: false,
+        savesCount: 0,
         reposts: 0,
         reposted: false,
         followed: false,
         comments: []
       };
       videos.unshift(newVid);
+      saveLocalCache();
+      currentFilter = "all";
       renderVideos();
-      await set(ref(db, `videos/${newVid.id}`), newVid);
+      e.target.value = "";
     };
 
-    window.switchTab = function(el) {
+    window.switchTab = function(el, filter) {
       document.querySelectorAll(".top-bar span").forEach(s => s.classList.remove("active"));
       el.classList.add("active");
+      currentFilter = filter;
+      renderVideos();
     };
 
-    window.setActiveNav = function(el) {
+    window.setActiveNav = function(el, filter) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
+      if (filter) {
+        currentFilter = filter;
+        renderVideos();
+      }
     };
 
     initFeed();
